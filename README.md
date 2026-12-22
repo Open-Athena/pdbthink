@@ -2,6 +2,12 @@
 
 **Evaluating tool-free reasoning over protein structures.**
 
+pdbthink is a single-turn benchmark that measures how well language
+models parse and reason about protein structures when they are given PDB file with no tool use. Each task
+shows a model one or two sanitised, randomly rotated structures in minimal PDB
+format and asks a simple question, such as what residues contact another.
+Grading is deterministic with no need for an LLM judge.
+
 [**Model accuracy report**](https://openathena.ai/pdbthink/) ·
 [Exact prompts and full model outputs](https://openathena.ai/pdbthink/questions/) ·
 [Failure analysis](https://openathena.ai/pdbthink/#failures) ·
@@ -19,13 +25,6 @@ exceptions. Original configurations and standardized variants have separate resu
 Grug Datakit uses the pinned October 5 checkpoint as `standardized-grug-datakit`;
 its declared 262K context and serving checks are documented in the protocol.
 
-pdbthink is a reproducible, single-turn benchmark that measures how well language
-models parse and reason about protein structures when they are given nothing but
-the coordinates: no tools, no internet, no precomputed annotation. Each item
-shows a model one or two sanitised, randomly rotated structures in minimal PDB
-format and asks a question whose answer is recomputed from exactly those
-coordinates. Grading is deterministic — there is no LLM judge anywhere in the
-primary score.
 
 The benchmark separates capabilities that are usually tangled together:
 
